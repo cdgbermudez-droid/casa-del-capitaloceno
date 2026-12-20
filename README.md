@@ -18,7 +18,7 @@ Un globo terráqueo centrado en América Latina, con salas en órbita; cada sala
 
 ## Cómo está hecho
 
-Es un único archivo, `index.html`, sin instalación ni compilación. Los recursos están en la lista `R` y las salas en la lista `SALAS`, dentro del mismo archivo. Para sumar un recurso, se agrega una línea a `R` indicando en qué salas aparece.
+La página es `index.html`, sin instalación ni compilación. El globo en 3D usa la biblioteca [globe.gl](https://github.com/vasturiano/globe.gl) (licencia MIT), guardada en `vendor/` junto con el contorno de los continentes (`vendor/tierra.json`, de Natural Earth vía world-atlas). Si el navegador no puede mostrar 3D, aparece un globo dibujado. Los recursos están en la lista `R` y las salas en la lista `SALAS`, dentro del mismo archivo. Para sumar un recurso, se agrega una línea a `R` indicando en qué salas aparece.
 
 Colores y tipografía de la identidad DGCyE: celeste #00B1C7, gris #414042, magenta #E5177E y Encode Sans.
 
