@@ -1,8 +1,8 @@
-# La casa del capitaloceno
+# El mundo del capitaloceno
 
 Sitio de recursos del taller **«Pensar el capitaloceno desde las manifestaciones culturales»**, del área Culturas y Mundo Contemporáneo (CIIE · Dirección de Formación Docente Permanente · DGCyE, Provincia de Buenos Aires).
 
-Una casa ilustrada en la que cada sala reúne un tipo de recurso:
+Un globo terráqueo centrado en América Latina, con salas en órbita; cada sala reúne un tipo de recurso:
 
 - La propuesta, los tres encuentros y el trabajo final
 - Casos de conflicto ambiental, ambientalismo popular, mapas y observatorios
