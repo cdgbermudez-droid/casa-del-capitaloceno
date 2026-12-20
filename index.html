@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La casa del capitaloceno · Recursos del taller · CIIE · DFDP</title>
+<meta name="description" content="Recursos del taller Pensar el capitaloceno desde las manifestaciones culturales: encuentros, casos de conflicto ambiental, canciones, arte, manifiestos, lecturas y bibliografía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --celeste:#00B1C7; --celeste-osc:#007f8f; --celeste-claro:#E5F7F9;
+  --gris:#414042; --gris-suave:#6d6c70; --linea:#dfe3e6;
+  --magenta:#E5177E; --magenta-osc:#c2136a; --blanco:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--blanco);color:var(--gris);font-family:"Encode Sans",system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--celeste-osc)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--gris);color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
+.saltar:focus{left:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- cabecera ---------- */
+header.top{padding:22px 0 8px}
+.top .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:16px;flex:1 1 420px;min-width:0}
+.marca img{height:58px;width:auto;flex:none}
+.marca h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:800;color:var(--gris)}
+.marca p{margin:4px 0 0;font-size:15px;color:var(--gris-suave)}
+.buscar{flex:0 1 340px;display:flex;align-items:center;gap:10px;border:2px solid var(--gris);border-radius:14px;padding:10px 14px;background:#fff}
+.buscar svg{flex:none}
+.buscar input{border:0;outline:0;font:inherit;font-size:16px;width:100%;color:var(--gris);background:transparent}
+.buscar:focus-within{border-color:var(--celeste-osc);box-shadow:0 0 0 3px var(--celeste-claro)}
+
+/* ---------- escena: la casa ---------- */
+.escena{position:relative;padding:34px 0 0;overflow:hidden}
+.casa{position:relative;max-width:960px;margin:0 auto}
+.carteles{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 8%;position:relative;z-index:2}
+.cartel{background:#fff;border:3px solid var(--gris);border-radius:10px;padding:8px 14px;text-align:center;position:relative;text-decoration:none;color:var(--gris);box-shadow:0 3px 0 var(--gris)}
+.cartel::before,.cartel::after{content:"";position:absolute;bottom:-17px;width:4px;height:14px;background:var(--gris)}
+.cartel::before{left:22%}.cartel::after{right:22%}
+.cartel b{display:block;font-size:17px;line-height:1.15}
+.cartel small{display:block;font-size:13px;color:var(--gris-suave)}
+.cartel.taller{max-width:330px}
+.ticker{margin-top:6px;background:var(--gris);color:#fff;border-radius:5px;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:corre 26s linear infinite}
+@keyframes corre{to{transform:translateX(-100%)}}
+a.cartel:hover{background:var(--celeste-claro)}
+a.cartel .flecha{color:var(--magenta);font-weight:800}
+
+.techo{display:block;width:100%;height:auto;min-height:56px;margin-top:6px;position:relative;z-index:1}
+.muro{background:#F2F4F5;border:0 solid var(--gris);border-width:0 12px;padding:16px 16px 0;margin:-2px 3.2% 0;position:relative}
+.salas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sala{position:relative;display:flex;flex-direction:column;aspect-ratio:4/3.3;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;background:var(--celeste-claro);border:3px solid var(--gris);transition:transform .18s ease, box-shadow .18s ease}
+.sala:hover{transform:translateY(-3px);box-shadow:0 8px 0 -2px rgba(65,64,66,.25)}
+.sala .vista{flex:1;position:relative;overflow:hidden;background:var(--celeste-claro)}
+.sala .vista img{width:100%;height:100%;object-fit:cover;display:block}
+.sala .vista svg{position:absolute;inset:0;margin:auto;width:46%;height:auto;max-height:78%}
+.sala .vista::before{content:"";position:absolute;left:50%;top:0;width:34px;height:8px;margin-left:-17px;background:var(--gris);border-radius:0 0 8px 8px;z-index:1}
+.sala .rotulo{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:7px 10px 8px;font-weight:700;font-size:15px;line-height:1.15;min-height:48px}
+.sala .rotulo em{font-style:normal;font-weight:600;font-size:14px;opacity:.95;white-space:nowrap}
+.c1 .rotulo{background:var(--celeste-osc)}
+.c2 .rotulo{background:var(--gris)}
+.c3 .rotulo{background:var(--magenta-osc)}
+.c4 .rotulo{background:#0a6a78}
+.sala.puerta .vista{background:#fff;display:flex;align-items:flex-end;justify-content:center}
+.sala.puerta .vista svg{position:static;width:58%;max-height:94%;margin:0}
+.sala[aria-current="true"]{outline:4px solid var(--magenta);outline-offset:2px}
+.zocalo{height:18px;background:var(--gris);margin:16px -16px 0;border-radius:0}
+.vereda{height:22px;background:repeating-linear-gradient(90deg,#d9dee1 0 60px,#cfd5d8 60px 62px);margin:0}
+
+/* ---------- panel de la sala ---------- */
+#sala{padding:42px 0 64px;scroll-margin-top:10px}
+.panel-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--celeste);padding-bottom:14px;margin-bottom:26px}
+.panel-cab h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--gris)}
+.panel-cab p{margin:6px 0 0;color:var(--gris-suave);max-width:70ch}
+.volver{font-weight:700;text-decoration:none;white-space:nowrap}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.filtros button{font:inherit;font-size:14px;font-weight:600;border:2px solid var(--linea);background:#fff;color:var(--gris);border-radius:999px;padding:5px 13px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--gris);border-color:var(--gris);color:#fff}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.tarjeta{border:2px solid var(--linea);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;background:#fff;transition:border-color .15s}
+.tarjeta:hover{border-color:var(--celeste)}
+.tarjeta .tipo{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--celeste-osc);background:var(--celeste-claro);border-radius:6px;padding:2px 8px}
+.tarjeta h3{margin:0;font-size:17px;line-height:1.3}
+.tarjeta h3 a{color:var(--gris);text-decoration:none}
+.tarjeta h3 a::after{content:" ↗";color:var(--magenta)}
+.tarjeta h3 a:hover{color:var(--celeste-osc);text-decoration:underline}
+.tarjeta p{margin:0;font-size:15px;color:var(--gris-suave)}
+.tarjeta .pie{margin-top:auto;font-size:13px;color:var(--gris-suave);display:flex;justify-content:space-between;gap:8px;padding-top:4px}
+.vacio{padding:28px;border:2px dashed var(--linea);border-radius:14px;text-align:center;color:var(--gris-suave)}
+
+/* textos */
+.texto{max-width:78ch}
+.texto h3{font-size:20px;margin:28px 0 8px}
+.texto ul,.texto ol{padding-left:1.3em}
+.texto li{margin:4px 0}
+.ejes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
+.eje{border-top:4px solid var(--celeste);background:#F7F9FA;border-radius:0 0 12px 12px;padding:6px 16px 10px}
+.eje:nth-child(2){border-top-color:var(--gris)}.eje:nth-child(3){border-top-color:var(--magenta)}
+.eje h4{margin:10px 0 6px;font-size:17px}
+.eje ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.consignas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.consignas>div{border:2px solid var(--linea);border-radius:14px;padding:18px 20px}
+.etiqueta{display:inline-block;background:var(--magenta);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px}
+.cal{list-style:none;padding:0!important}
+.cal li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.cal time{font-weight:700;color:var(--celeste-osc)}
+.cal small{display:block;color:var(--gris-suave)}
+.biblio{list-style:none;padding:0;margin:0;columns:2 380px;column-gap:48px}
+.biblio li{break-inside:avoid;padding-left:2em;text-indent:-2em;margin:0 0 14px;font-size:15.5px}
+.recorrido{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.recorrido a{display:flex;gap:14px;align-items:center;border:2px solid var(--linea);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--gris)}
+.recorrido a:hover{border-color:var(--celeste)}
+.recorrido b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--celeste);color:#fff;display:grid;place-items:center}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.galeria figure{margin:0;border:2px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.galeria figcaption{padding:10px 12px;font-size:14.5px}
+.aviso{font-size:14.5px;color:var(--gris-suave);background:#F7F9FA;border-left:4px solid var(--celeste);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 20px}
+
+footer{background:var(--gris);color:#fff;padding:22px 0;font-size:14px}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .salas{grid-template-columns:repeat(3,1fr);gap:10px}
+  .sala .rotulo{font-size:14px;min-height:44px}
+  .carteles{padding:0 3%}
+}
+@media (max-width:600px){
+  .salas{grid-template-columns:repeat(2,1fr)}
+  .muro{border-width:0 7px;padding:10px 10px 0;margin:-2px 2% 0}
+  .zocalo{margin:10px -10px 0}
+  .carteles{flex-direction:column;align-items:stretch;gap:24px}
+  .cartel.taller{max-width:none}
+  .marca img{height:46px}
+  .cal li{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#sala">Saltar a los recursos</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="marca">
+      <img src="https://lh3.googleusercontent.com/d/1w6OjnIk7R664k26u0vPBUYb8TFL2i_1f" alt="Dirección General de Cultura y Educación. Gobierno de la Provincia de Buenos Aires" width="23" height="58"
+           onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1w6OjnIk7R664k26u0vPBUYb8TFL2i_1f&sz=w400'">
+      <div>
+        <h1>La casa del capitaloceno</h1>
+        <p>Recursos del taller «Pensar el capitaloceno desde las manifestaciones culturales» · Culturas y Mundo Contemporáneo · CIIE · DFDP</p>
+      </div>
+    </div>
+    <label class="buscar" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#414042" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span class="saltar">Buscar un recurso</span>
+      <input id="q" type="search" placeholder="Buscar: canciones, Famatina, litio…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main>
+<div class="escena" aria-label="Salas de la casa">
+  <div class="casa">
+    <div class="carteles">
+      <div class="cartel taller">
+        <b>Tres encuentros</b>
+        <small>del taller presencial</small>
+        <div class="ticker" aria-hidden="true"><span>1 · Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental &nbsp;•&nbsp; 2 · El debate en torno a lo contemporáneo y al mundo por venir &nbsp;•&nbsp; 3 · Aportes para pensar la sustentabilidad de la vida y otros futuros posibles</span></div>
+      </div>
+      <a class="cartel" href="https://pensar-el-capitaloceno-ciie.vercel.app"><b>Sitio del taller <span class="flecha">→</span></b><small>propuesta completa, paso a paso</small></a>
+    </div>
+
+    <svg class="techo" viewBox="0 0 960 120" aria-hidden="true" preserveAspectRatio="none">
+      <polygon points="18,118 120,22 840,22 942,118" fill="#414042"/>
+      <polygon points="36,112 128,30 832,30 924,112" fill="#00B1C7"/>
+      <g fill="#007f8f" opacity=".55">
+        <rect x="128" y="52" width="704" height="4"/><rect x="104" y="74" width="752" height="4"/><rect x="80" y="96" width="800" height="4"/>
+      </g>
+      <rect x="440" y="0" width="80" height="34" rx="4" fill="#fff" stroke="#414042" stroke-width="4"/>
+      <text x="480" y="24" text-anchor="middle" font-family="Encode Sans, sans-serif" font-weight="800" font-size="17" fill="#414042">CIIE</text>
+      <rect x="18" y="112" width="924" height="8" fill="#414042"/>
+    </svg>
+
+    <div class="muro">
+      <nav class="salas" id="salas" aria-label="Salas de recursos"></nav>
+      <div class="zocalo"></div>
+    </div>
+    <div class="vereda"></div>
+  </div>
+</div>
+
+<section id="sala" aria-live="polite">
+  <div class="wrap" id="panel"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Pensar el capitaloceno · Culturas y Mundo Contemporáneo · CIIE · Dirección de Formación Docente Permanente · DGCyE, Provincia de Buenos Aires</span>
+    <span><a href="https://sites.google.com/view/pensar-el-capitaloceno-mc/p%C3%A1gina-principal">Sitio original del taller</a> · Diseño inspirado en <a href="https://jjdeharo.github.io/">Escuela Bilateria</a></span>
+  </div>
+</footer>
+
+<template id="t-propuesta">
+  <div class="texto">
+    <p>En mayo de 2021 se aprobó la Ley Nacional 27.621 de Educación Ambiental Integral, que cristaliza décadas de debate pedagógico en el marco del Pensamiento Ambiental Latinoamericano (Corbetta, 2015). Cumplirla demanda revisar críticamente los discursos que circulan dentro y fuera de la escuela sobre la educación ambiental: reflexionar sobre las prácticas docentes y problematizar sentidos comunes que necesitan complejizarse para avanzar hacia una perspectiva integral.</p>
+    <p>Desde una selección de piezas culturales retomamos los debates en torno al antropoceno y el capitaloceno, para construir herramientas de análisis que permitan repensar las relaciones sociales de producción y consumo en el mundo contemporáneo, y diseñar dispositivos de intervención pedagógica para cada nivel y modalidad.</p>
+    <p><b>Destinatarios:</b> todos los cargos docentes, de todos los niveles y modalidades. <b>Modalidad:</b> presencial, en tres encuentros.</p>
+    <h3>Objetivos</h3>
+    <ol>
+      <li>Analizar las manifestaciones culturales contemporáneas (cine, literatura, arte plástico, activismo digital) como dispositivos de lectura del conflicto ambiental.</li>
+      <li>Problematizar los discursos escolares desde los aportes de la Ley 27.621.</li>
+      <li>Diseñar dispositivos pedagógicos que permitan a docentes de todos los niveles y modalidades integrar el pensamiento crítico ambiental en su enseñanza cotidiana.</li>
+    </ol>
+    <h3>Contenidos en tres ejes</h3>
+  </div>
+  <div class="ejes">
+    <div class="eje"><h4>1. El mundo en la época contemporánea</h4><ul><li>El debate en torno a lo contemporáneo y el mundo</li><li>Antropoceno y capitaloceno</li><li>Geopolítica del petróleo</li><li>Acumulación por desposesión</li><li>Problemáticas estructurales en América Latina</li><li>Extractivismos y neoextractivismo</li><li>Guerra fría 2.0 y commodities</li></ul></div>
+    <div class="eje"><h4>2. Conflicto y movimientos sociales</h4><ul><li>Conflictos ambientales</li><li>Bienes comunes</li><li>Buen vivir</li><li>Luchas y resistencias</li><li>Los movimientos sociales frente al conflicto ambiental</li></ul></div>
+    <div class="eje"><h4>3. La escuela, el mundo y lo contemporáneo</h4><ul><li>Diálogos urgentes para la escuela: el desafío epistemológico de construir conocimiento complejo</li><li>Apuestas hacia la sustentabilidad de la vida</li><li>Cuidado ambiental</li><li>Ideas de futuro</li></ul></div>
+  </div>
+  <h3 style="margin-top:30px">El recorrido</h3>
+  <ul class="recorrido">
+    <li><a href="#e1"><b>1</b><span>Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental</span></a></li>
+    <li><a href="#e2"><b>2</b><span>El debate en torno a lo contemporáneo y al mundo por venir</span></a></li>
+    <li><a href="#e3"><b>3</b><span>Aportes para pensar la sustentabilidad de la vida y otros futuros posibles</span></a></li>
+    <li><a href="#final"><b>✓</b><span>Trabajo final: una propuesta de enseñanza o una relectura de las efemérides ambientales</span></a></li>
+  </ul>
+</template>
+
+<template id="t-final">
+  <div class="texto"><p>Recorrimos la complejidad de los conflictos, las relaciones entre sociedad y naturaleza, las lógicas de apropiación y despojo, las luchas territoriales, los bienes comunes y las alternativas de las comunidades. Ahora proponemos elegir una de dos consignas.</p></div>
+  <div class="consignas">
+    <div>
+      <span class="etiqueta">Consigna A</span>
+      <h3>Una propuesta que parta de una manifestación cultural</h3>
+      <p>Elaborar una propuesta de enseñanza o un proyecto educativo o sociocomunitario que tome una manifestación cultural como punto de partida para abordar una problemática ambiental desde la EAI. Debe promover el diálogo de saberes, la articulación interdisciplinaria y la recuperación de conocimientos y experiencias de los territorios.</p>
+      <p>Formatos posibles, según el rol: una propuesta para el aula, un proyecto interdisciplinario o un proyecto institucional articulado con otros actores de la comunidad.</p>
+      <p><b>Preguntas para planificar</b> (García y Priotto, 2009):</p>
+      <ul><li>¿Sobre qué problemática o conflicto ambiental específico vamos a trabajar?</li><li>¿Quiénes van a participar y de qué formas?</li><li>¿Por qué creemos que es necesario este proyecto?</li><li>¿Qué queremos conseguir y transmitir?</li><li>¿Cómo lo vamos a hacer y qué vamos a necesitar?</li><li>¿Cuándo y en cuánto tiempo lo llevaremos a cabo?</li><li>¿Cómo lo vamos a difundir y con qué actores de la comunidad podemos articular?</li></ul>
+    </div>
+    <div>
+      <span class="etiqueta">Consigna B</span>
+      <h3>Releer las efemérides ambientales del calendario escolar bonaerense</h3>
+      <p>Al Día del Animal (29 de abril) y al Día Nacional del Árbol (29 de agosto, hoy Mes del Árbol) se sumaron fechas de origen provincial, nacional e internacional. ¿Cómo aborda la DGCyE la EAI desde sus efemérides?</p>
+      <ul class="cal">
+        <li><time>22 de abril</time><div>Día Internacional de la Madre Tierra<small>Resolución de la Asamblea General de la ONU</small></div></li>
+        <li><time>5 de junio</time><div>Día Mundial del Medio Ambiente<small>ONU</small></div></li>
+        <li><time>7 de julio</time><div>Día de la Conservación del Suelo<small>Decreto Nacional 1574/63</small></div></li>
+        <li><time>27 de septiembre</time><div>Día Nacional de la Conciencia Ambiental<small>Ley 24.605 · en memoria de las víctimas del escape de gas en Avellaneda</small></div></li>
+        <li><time>24 de octubre</time><div>Día Internacional contra el Cambio Climático<small>Ley 27.270</small></div></li>
+      </ul>
+      <p><b>Para reflexionar:</b> ¿dónde está puesto el foco de su enunciación, en objetos o en conceptos? ¿Qué cambios se verifican a lo largo del tiempo? ¿Cuáles puede resignificar la escuela en su comunidad?</p>
+    </div>
+  </div>
+  <h3 style="margin-top:32px">Documentos de apoyo para el trabajo final</h3>
+</template>
+
+<template id="t-biblio">
+  <ul class="biblio">
+    <li>Canciani, M. L. y Telias, A. (2013). Aportes teórico conceptuales para pensar los procesos educativos en escenarios de conflicto ambiental. <em>Revista del IICE</em>, (34), 111–122.</li>
+    <li>Canciani, M. L., Telias, A. y Sessano, P. (2017). <em>Problemas y desafíos de la educación ambiental: Un abordaje de 12 lecciones</em>. Novedades Educativas.</li>
+    <li>Corbetta, S. (2015). Pensamiento ambiental latinoamericano y educación ambiental. <em>Voces en el Fénix</em>, <em>6</em>(43), 160–167.</li>
+    <li>Dirección de Formación Docente Permanente. (2026). <em>Pedagogía del conflicto ambiental</em> [Recurso interactivo]. Línea de Formación en Educación Ambiental Integral, Dirección General de Cultura y Educación de la Provincia de Buenos Aires.</li>
+    <li>García, D. S. y Priotto, G. (2009). <em>Educación ambiental: Aportes políticos y pedagógicos en la construcción del campo de la educación ambiental</em>. Secretaría de Ambiente y Desarrollo Sustentable de la Nación.</li>
+    <li>Guerrero, M. (2022, 22 de septiembre). Rita Segato: «El ojo codicioso de las corporaciones nos dice que no somos más que una cantera». <em>Agencia de Noticias Tierra Viva</em>. <a href="https://agenciatierraviva.com.ar/rita-segato-el-ojo-codicioso-de-las-corporaciones-nos-dice-que-no-somos-mas-que-una-cantera/">https://agenciatierraviva.com.ar/rita-segato-el-ojo-codicioso…</a></li>
+    <li>Krenak, A. (2021). <em>Ideas para postergar el fin del mundo</em>. Prometeo Libros.</li>
+    <li>Ley N.º 27.621. Ley para la implementación de la Educación Ambiental Integral en la República Argentina. (2021, 3 de junio). <em>Boletín Oficial de la República Argentina</em>.</li>
+    <li>Merlinsky, G. (2021). <em>Toda ecología es política: Las luchas por el derecho al ambiente en busca de alternativas de mundos</em>. Siglo XXI Editores.</li>
+    <li>Ministerio de Ambiente de la Provincia de Buenos Aires. (2023). <em>Educación ambiental integral</em> (Colección Construyendo Ambientalismo Popular). <a href="https://www.ambiente.gba.gob.ar/pdfs/008_educacion%20ambiental%20integral_MAYO2024.pdf">https://www.ambiente.gba.gob.ar/pdfs/…</a></li>
+    <li>Ministerio de Educación de la Nación. (2022). <em>Educación Ambiental Integral: Documento marco</em>.</li>
+    <li>Rojze, A. (s. f.). La «acumulación por desposesión» en la economía argentina. <em>Página/12</em>. <a href="https://www.pagina12.com.ar/544015-la-acumulacion-por-desposesion-en-la-economia-argentina/">https://www.pagina12.com.ar/544015…</a></li>
+    <li>Svampa, M. y Viale, E. (2020). <em>El colapso ecológico ya llegó: Una brújula para salir del (mal)desarrollo</em>. Siglo XXI Editores.</li>
+    <li>Zarrilli, A. G. (2025a). Antropoceno. En J. Muzlera y A. Salomón (Eds.), <em>Diccionario del agro iberoamericano</em> (6.ª ed. ampliada, pp. 103–107). TeseoPress.</li>
+    <li>Zarrilli, A. G. (2025b). Capitaloceno. En J. Muzlera y A. Salomón (Eds.), <em>Diccionario del agro iberoamericano</em> (6.ª ed. ampliada, pp. 293–298). TeseoPress.</li>
+  </ul>
+  <p class="aviso" style="margin-top:20px">Las obras culturales (canciones, videos, muestras y manifiestos) están en sus salas, con su enlace.</p>
+</template>
+
+<script>
+const IMG = id => "https://lh3.googleusercontent.com/d/" + id;
+const FOTOS = [
+  {id:"1NUO_mRtMEgoaIEued7NVc1k34FxudkbI", alt:"Pozos de petróleo en la estepa al atardecer, con guanacos"},
+  {id:"18rimYbLZgvm6Jyo9tu0NkA61j7eifdOg", alt:"Piletas de evaporación de litio en un salar andino"},
+  {id:"1SyxAcefIqd6j2Nbe9UB_dvgE_kbWnGw_", alt:"Mina a cielo abierto en una montaña árida"},
+  {id:"1qz1zy4VbF8WWjlBt2vBQdGZ7uBqEYTvM", alt:"Fumigación de un monocultivo junto a una escuela rural"},
+  {id:"18WgvfCS9v2a3bZlh1vqsFfFa-TTC0drb", alt:"Desmonte del monte nativo con una topadora"},
+  {id:"1WjPn3p8JzY79zMdabZ9-hmy7S5nhuADT", alt:"Río urbano contaminado entre fábricas y viviendas"},
+  {id:"1T1Wy7ovsSUIsqLE8KM9dntNaSm2fvTSH", alt:"Asamblea vecinal en la plaza de un pueblo"},
+  {id:"18bmGBi8cbID1We5QvrC4SjnDmJWmGpRE", alt:"Docentes y estudiantes plantando en una huerta escolar agroecológica"}
+];
+
+/* Íconos de línea para las salas sin foto */
+const IC = {
+  musica:'<path d="M24 50V16l28-6v34"/><circle cx="17" cy="50" r="7"/><circle cx="45" cy="44" r="7"/>',
+  arte:'<path d="M32 8a24 24 0 1 0 0 48c4 0 5-3 3-6s-1-7 4-7h6c6 0 11-5 11-11C56 18 45 8 32 8z"/><circle cx="20" cy="28" r="3"/><circle cx="30" cy="18" r="3"/><circle cx="43" cy="21" r="3"/>',
+  letras:'<path d="M10 14c8-3 16-3 22 2v38c-6-5-14-5-22-2zM54 14c-8-3-16-3-22 2v38c6-5 14-5 22-2z"/>',
+  lecturas:'<path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10M25 30h16M25 38h16M25 46h10"/>',
+  apoyo:'<path d="M8 18h18l5 6h25v28H8z"/><path d="M8 28h48"/>',
+  final:'<rect x="14" y="10" width="36" height="46" rx="4"/><path d="M24 10V6h16v4M22 30l5 5 10-10M22 46h20"/>',
+  biblio:'<path d="M10 12h10v42H10zM22 12h10v42H22zM36 14l9-3 11 41-9 3z"/>'
+};
+const icono = k => `<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const PUERTA = '<svg viewBox="0 0 80 110" aria-hidden="true"><path d="M8 110V40a32 32 0 0 1 64 0v70z" fill="#00B1C7"/><path d="M16 110V42a24 24 0 0 1 48 0v68z" fill="#007f8f"/><path d="M40 18v92" stroke="#00B1C7" stroke-width="3"/><circle cx="34" cy="70" r="3" fill="#fff"/><circle cx="46" cy="70" r="3" fill="#fff"/></svg>';
+
+/* Salas */
+const SALAS = [
+  {id:"propuesta", t:"La propuesta", d:"Por qué este taller, objetivos, ejes de contenido y recorrido.", foto:7, c:"c1", txt:"t-propuesta"},
+  {id:"e1", t:"Encuentro 1", d:"Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental. De sentipensar el ambiente a los conflictos ambientales emblemáticos.", foto:5, c:"c2"},
+  {id:"e2", t:"Encuentro 2", d:"El debate en torno a lo contemporáneo y al mundo por venir: antropoceno o capitaloceno, pedagogía del conflicto ambiental y ambientalismo popular.", foto:0, c:"c1"},
+  {id:"e3", t:"Encuentro 3", d:"Aportes para pensar la sustentabilidad de la vida y otros futuros posibles: diálogo de saberes, buen vivir, manifiestos e ideas de futuro.", foto:6, c:"c4"},
+  {id:"casos", t:"Casos de conflicto ambiental", d:"Cinco casos emblemáticos, uno por cada núcleo temático: agua, biodiversidad, cambio climático, residuos y alimentos.", foto:3, c:"c3"},
+  {id:"ambientalismo", t:"Ambientalismo popular", d:"Extractivismos, guerra fría 2.0 y commodities, geopolítica del petróleo y ecosistemas: casos, notas y videos.", foto:1, c:"c2"},
+  {id:"mapas", t:"Mapas y observatorios", d:"Para mapear conflictos latinoamericanos.", foto:2, c:"c4"},
+  {id:"musica", t:"Canciones y música", d:"Canciones para sentipensar el ambiente y conversar sobre futuros posibles.", ic:"musica", c:"c1"},
+  {id:"arte", t:"Arte, muestras y fotografía", d:"Prácticas artísticas en un planeta en emergencia.", ic:"arte", c:"c3"},
+  {id:"letras", t:"Literatura y manifiestos", d:"Poemas, ensayos, libros y manifiestos de movimientos y colectivos.", ic:"letras", c:"c2"},
+  {id:"lecturas", t:"Lecturas y conceptos", d:"Textos, presentaciones y videos para construir herramientas de análisis.", ic:"lecturas", c:"c4"},
+  {id:"apoyo", t:"Documentos de apoyo", d:"Manuales, documentos y espacios compartidos de la Línea de Educación Ambiental Integral.", ic:"apoyo", c:"c1"},
+  {id:"final", t:"Trabajo final", d:"Traducir el recorrido en una propuesta: dos consignas para elegir.", ic:"final", c:"c3", txt:"t-final"},
+  {id:"biblio", t:"Bibliografía", d:"Referencias del taller en normas APA.", ic:"biblio", c:"c2", txt:"t-biblio", sinLista:true},
+  {id:"galeria", t:"Galería de imágenes", d:"Ocho imágenes para conversar sobre los ejes del taller.", foto:4, c:"c4", galeria:true},
+  {id:"todos", t:"Todos los recursos", d:"Todos los recursos de la casa en una sola vista.", puerta:true, c:"c1"}
+];
+
+/* Recursos: título, enlace, tipo, descripción, salas */
+const R = [
+  ["Latinoamérica, de Calle 13 · video","https://www.youtube.com/watch?v=DkFJE8ZdeG8","Video","Para sentipensar el ambiente desde Latinoamérica: miramos juntas y juntos el video.",["e1","musica"]],
+  ["Latinoamérica, de Calle 13 · letra completa","https://docs.google.com/document/d/1vH3bYgJAnLm_bmVhy_N4zzTKGWyeZO1wRKrSkZ2V7wI/edit","Documento","La letra de la canción para leer después de la escucha.",["e1","musica"]],
+  ["Nociones de EAI · parte 1","https://view.genially.com/6a21868e9b9c50df8fd19525","Presentación","Nociones básicas de la Educación Ambiental Integral, en una presentación interactiva.",["e1","lecturas"]],
+  ["Nociones de EAI · parte 2","https://view.genially.com/6a2030479bcbdf963ab1038b","Presentación","Segunda parte de las nociones básicas de la Educación Ambiental Integral.",["e1","lecturas"]],
+  ["Cuenca Matanza-Riachuelo","https://docs.google.com/document/d/1JNJb-ypbGCh0vlzuRMoFGGXidBnglj3B7O3x4cS0-Fk/edit","Caso · Agua","Caso emblemático del núcleo temático agua.",["e1","casos"]],
+  ["La Ley de Bosques","https://docs.google.com/document/d/1W10Own2wWr2L7AT-laC2TlLZvle0NBOxT6a3WCouRns/edit","Caso · Biodiversidad","Caso emblemático del núcleo temático biodiversidad.",["e1","casos"]],
+  ["Adaptación y transiciones energéticas justas en la provincia","https://docs.google.com/document/d/1TuQ6EiAA6v-FQw4iRM3jLJIT0wqpX--FNrp_LJ3dng4/edit","Caso · Cambio climático","Caso emblemático del núcleo temático cambio climático.",["e1","casos"]],
+  ["Relleno del CEAMSE de Villa Domínico","https://docs.google.com/document/d/10jtC7NY_SwxNzyiN1uHU7ferusb1069hSJnO0o9QB00/edit","Caso · Residuos","Caso emblemático del núcleo temático residuos.",["e1","casos"]],
+  ["Soberanía alimentaria","https://docs.google.com/document/d/1w7FzerFrFLkn5MjnTvD7qqR7sTvSQ6zLQ-n9tv4s8GA/edit","Caso · Alimentos","Caso emblemático del núcleo temático alimentos.",["e1","casos"]],
+  ["Carpeta con los cinco casos","https://docs.google.com/folderview?id=1DheMOUK91xh1LVoZEAzh_AlxGk35E7Y3","Carpeta","Los cinco casos juntos, para el trabajo en grupos.",["e1","casos"]],
+  ["Muestra Simbiología. Prácticas artísticas en un planeta en emergencia","https://www.cultura.gob.ar/simbiologia-practicas-artisticas-en-un-planeta-en-emergencia-11200/","Muestra","Exhibida en el CCK en 2021. Punto de partida para preguntarnos cómo nombramos este mundo pospandemia.",["e2","arte"]],
+  ["La «acumulación por desposesión» en la economía argentina","https://www.pagina12.com.ar/544015-la-acumulacion-por-desposesion-en-la-economia-argentina/","Artículo","Página/12. Para elaborar una definición propia y situada del concepto de David Harvey.",["e2","lecturas"]],
+  ["Famatina, el pueblo argentino que expulsó a cinco mineras","https://elpais.com/america-futura/2025-04-24/famatina-el-pueblo-argentino-que-ha-expulsado-a-cinco-mineras-de-su-territorio.html","Artículo","El País. Caso de extractivismos y neoextractivismos.",["e2","ambientalismo"]],
+  ["Tierras raras y minerales críticos","https://www.facebook.com/reel/1423895265900715","Video","Para el caso guerra fría 2.0 y commodities.",["e2","ambientalismo"]],
+  ["Yasuní: la consulta en Ecuador","https://www.bbc.com/mundo/articles/ce4vx8v8gezo","Artículo","BBC Mundo. Para el caso geopolítica del petróleo.",["e2","ambientalismo"]],
+  ["«Futuro», de Juan Solá","https://www.instagram.com/reels/CkWZPqVp6kz/","Video","Para el caso ecosistemas y biodiversidad.",["e2","ambientalismo","letras"]],
+  ["Observatorio de Conflictos Mineros de América Latina (OCMAL)","https://www.ocmal.org/","Sitio web","Para mapear conflictos latinoamericanos.",["e2","mapas"]],
+  ["Mapa y base de datos de conflictos mineros","https://mapa.conflictosmineros.net/ocmal_db-v2/","Mapa","Mapa interactivo y base de datos del OCMAL.",["e2","mapas"]],
+  ["Rita Segato: «El ojo codicioso de las corporaciones…»","https://agenciatierraviva.com.ar/rita-segato-el-ojo-codicioso-de-las-corporaciones-nos-dice-que-no-somos-mas-que-una-cantera/","Discurso","Agencia Tierra Viva. Escuchamos el fragmento de 39:12 a 53:55 de su discurso en la Universidad Nacional de Catamarca (2022).",["e3","lecturas"]],
+  ["Educación Ambiental Integral · Ministerio de Ambiente PBA","https://www.ambiente.gba.gob.ar/pdfs/008_educacion%20ambiental%20integral_MAYO2024.pdf","PDF","Colección Construyendo Ambientalismo Popular.",["e3","apoyo","lecturas"]],
+  ["Dussel: Transmodernidad e interculturalidad","https://docs.enriquedussel.com/txt/Textos_Articulos/347.2004_espa.pdf","PDF","La transmodernidad como posibilidad de una edad ecológica.",["e3","lecturas"]],
+  ["Video sobre Enrique Dussel","https://youtu.be/ph7vUEp4McM","Video","Para acercarse al pensamiento de Dussel.",["e3","lecturas"]],
+  ["Dussel, el filósofo transmoderno","https://www.revistaanfibia.com/dussel-el-filosofo-transmoderno/","Artículo","Revista Anfibia.",["e3","lecturas"]],
+  ["Ecofeminismo, por Maristella Svampa","https://www.youtube.com/watch?v=fIL_qnWJVDY","Video","Los vínculos entre el cuidado de los cuerpos, los territorios y la naturaleza.",["e3","lecturas"]],
+  ["Mies y Shiva: Ecofeminismo","https://traficantes.net/sites/default/files/pdfs/9788498886924.pdf","Libro","Edición en PDF de Traficantes de Sueños.",["e3","lecturas","letras"]],
+  ["Las originarias de la tierra (2021)","https://anmiga.org/es/manifesto-3/","Manifiesto","Manifiesto de mujeres indígenas.",["e3","letras"]],
+  ["La Vía Campesina (2026) y Manifiesto por la vida (2002)","https://drive.google.com/file/d/1R9y6ER3eoRUWKDSRMqX4eTxPAFFlDKkc/view","Manifiesto","Fragmentos para leer en grupos.",["e3","letras"]],
+  ["Manifiesto a los pueblos del mundo (2023)","https://www.integracion-lac.info/es/node/49882","Manifiesto","Fragmentos para leer en grupos.",["e3","letras"]],
+  ["Gabriela Cabezón Cámara · Poema manifiesto","https://sigloxxieditores.com.ar/poema-manifiesto-de-gabriela-cabezon-camara-sobre-el-colapso-ecologico/","Poema","Sobre el colapso ecológico.",["e3","letras"]],
+  ["Canciones urgentes para mi tierra","https://cancionesurgentesparamitierra.com/","Sitio web","Canciones sobre la tierra y los territorios.",["e3","musica"]],
+  ["Yuderkys Espinosa Miñoso · El futuro ya fue","https://desde-elmargen.net/el-futuro-ya-fue-una-critica-a-la-idea-del-progreso-en-las-narrativas-de-liberacion-sexo-genericas-y-queer-identitarias-en-abya-yala/","Ensayo","Una crítica a la idea de progreso.",["e3","letras"]],
+  ["Ailton Krenak · Ideas para postergar el fin del mundo","https://docs.google.com/document/d/1sr703NmoqeB7oB4IdqHThVavIuo53zHsPQKpogrTuUE/edit","Libro","Fragmento para conversar sobre futuros posibles.",["e3","letras"]],
+  ["Bartolina Xixa · Ramita seca","https://www.youtube.com/watch?v=-2-wFmNnFDc","Video","Pieza para conversar sobre futuros posibles.",["e3","musica","arte"]],
+  ["Manu Chao · Tantas tierras","https://www.youtube.com/watch?v=xkjDtNhpi0g","Canción","Pieza para conversar sobre futuros posibles.",["e3","musica"]],
+  ["Gabriela Mistral · Ternura","https://www.gabrielamistral.uchile.cl/poesia/ternura/cuetamundo/Tierra.html","Poema","Poemas de la sección «Cuenta-mundo».",["e3","letras"]],
+  ["Muerdo y Lola Membrillo · Semillas","https://www.youtube.com/watch?v=4ftk_38eVjY","Canción","Pieza para conversar sobre futuros posibles.",["e3","musica"]],
+  ["Los Mirlos · Tiny Desk","https://www.youtube.com/watch?v=WCh4tfSqXFc","Concierto","Pieza para conversar sobre futuros posibles.",["e3","musica"]],
+  ["Pablo Piovano · El costo humano de los agrotóxicos","https://vimeo.com/135799349","Fotografía","Ensayo fotográfico en video.",["e3","arte"]],
+  ["Raly Barrionuevo · Tu memoria y tu mañana","https://www.youtube.com/watch?v=jQDKqXHS_wo","Canción","Pieza para conversar sobre futuros posibles.",["e3","musica"]],
+  ["Muestra ¡Basta! El arte frente a la crisis ambiental","https://museomoderno.org/basta/","Muestra","Museo Moderno. Para seguir pensando.",["e3","arte"]],
+  ["Manual de EA · Proyecto educativo institucional","https://drive.google.com/file/d/1h8Uu-0L2UlOFJb7J89DJRN33SoHb_vxH/view","PDF","Documento de apoyo para el trabajo final.",["final","apoyo"]],
+  ["Manual de EA · Nivel inicial","https://drive.google.com/file/d/1iSg3l6F7m8Vxm9ajJ4HlebHdr9AC8qCy/view","PDF","Documento de apoyo para el trabajo final.",["final","apoyo"]],
+  ["Padlet del Encuentro interregional de EAI","https://padlet.com/educambientalintegral/encuentro-interrregional-de-educacion-ambiental-integral-5bi89cgt4mnok9c6","Padlet","Muro compartido de experiencias.",["final","apoyo"]],
+  ["Sitio original del taller (Google Sites)","https://sites.google.com/view/pensar-el-capitaloceno-mc/p%C3%A1gina-principal","Sitio web","El sitio donde se publicó el taller por primera vez.",["apoyo"]]
+].map(([t,u,k,d,s])=>({t,u,k,d,s}));
+
+const ENC = {e1:"Encuentro 1",e2:"Encuentro 2",e3:"Encuentro 3",final:"Trabajo final"};
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dominio = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e){ return ""; } };
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const cuenta = s => s.id==="propuesta" ? "" : s.id==="todos" ? R.length : s.galeria ? FOTOS.length : s.sinLista ? 15 : R.filter(r=>r.s.includes(s.id)).length;
+
+/* Dibuja las salas */
+const nav = document.getElementById("salas");
+nav.innerHTML = SALAS.map(s=>{
+  const vista = s.puerta ? PUERTA
+    : s.foto!==undefined ? `<img src="${IMG(FOTOS[s.foto].id)}" alt="" loading="lazy">`
+    : icono(s.ic);
+  const n = cuenta(s);
+  return `<a class="sala ${s.c}${s.puerta?" puerta":""}" href="#${s.id}" data-id="${s.id}">
+    <span class="vista">${vista}</span>
+    <span class="rotulo"><span>${s.t}</span><em>${n}</em></span></a>`;
+}).join("");
+
+const panel = document.getElementById("panel");
+const q = document.getElementById("q");
+
+function tarjetas(lista){
+  if(!lista.length) return `<p class="vacio">No encontramos recursos con esa búsqueda. Probá con otra palabra.</p>`;
+  return `<ul class="tarjetas">${lista.map(r=>{
+    const enc = r.s.map(x=>ENC[x]).filter(Boolean)[0] || "";
+    return `<li class="tarjeta"><span class="tipo">${esc(r.k)}</span>
+      <h3><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a></h3>
+      <p>${esc(r.d)}</p>
+      <span class="pie"><span>${esc(dominio(r.u))}</span><span>${enc}</span></span></li>`;
+  }).join("")}</ul>`;
+}
+
+function filtrosTipo(lista, cont){
+  const tipos = [...new Set(lista.map(r=>r.k.split(" · ")[0]))];
+  if(tipos.length<3) return "";
+  return `<div class="filtros" role="group" aria-label="Filtrar por tipo"><button type="button" aria-pressed="true" data-t="">Todos</button>${tipos.map(t=>`<button type="button" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+}
+
+function mostrar(id, desplazar){
+  const s = SALAS.find(x=>x.id===id) || SALAS[0];
+  document.querySelectorAll(".sala").forEach(a=>a.setAttribute("aria-current", a.dataset.id===s.id ? "true":"false"));
+  let html = `<div class="panel-cab"><div><h2>${s.t}</h2><p>${s.d}</p></div><a class="volver" href="#salas">↑ Volver a la casa</a></div>`;
+  if(s.txt) html += document.getElementById(s.txt).innerHTML;
+  if(s.galeria){
+    html += `<p class="aviso">Imágenes generadas con inteligencia artificial para ilustrar los ejes del taller; no muestran lugares reales.</p>
+      <ul class="galeria">${FOTOS.map(f=>`<li><figure><img src="${IMG(f.id)}" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.alt)}</figcaption></figure></li>`).join("")}</ul>`;
+  } else if(!s.sinLista){
+    const lista = s.id==="todos" ? R : R.filter(r=>r.s.includes(s.id));
+    if(s.id!=="propuesta"){
+      html += filtrosTipo(lista) + `<div id="lista">${tarjetas(lista)}</div>`;
+    }
+    panel.innerHTML = html;
+    panel.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
+      panel.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+      const t=b.dataset.t;
+      document.getElementById("lista").innerHTML = tarjetas(t ? lista.filter(r=>r.k.split(" · ")[0]===t) : lista);
+    }));
+    if(desplazar) document.getElementById("sala").scrollIntoView();
+    return;
+  }
+  panel.innerHTML = html;
+  if(desplazar) document.getElementById("sala").scrollIntoView();
+}
+
+function buscar(){
+  const t = norm(q.value.trim());
+  if(!t){ mostrar((location.hash||"#propuesta").slice(1), false); return; }
+  const lista = R.filter(r=>norm(r.t+" "+r.d+" "+r.k).includes(t));
+  document.querySelectorAll(".sala").forEach(a=>a.setAttribute("aria-current","false"));
+  panel.innerHTML = `<div class="panel-cab"><div><h2>Resultados para «${esc(q.value.trim())}»</h2><p>${lista.length} ${lista.length===1?"recurso":"recursos"} en toda la casa.</p></div><a class="volver" href="#salas">↑ Volver a la casa</a></div>` + tarjetas(lista);
+}
+q.addEventListener("input", buscar);
+q.addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("sala").scrollIntoView(); });
+
+window.addEventListener("hashchange", ()=>{
+  const id = location.hash.slice(1);
+  if(id==="salas"||id==="sala") return;
+  if(SALAS.some(s=>s.id===id)){ q.value=""; mostrar(id, true); }
+});
+const inicial = location.hash.slice(1);
+mostrar(SALAS.some(s=>s.id===inicial) ? inicial : "propuesta", SALAS.some(s=>s.id===inicial));
+</script>
+</body>
+</html>
