@@ -38,12 +38,12 @@ header.top{padding:22px 0 8px}
 
 
 /* ---------- portada: solo el mundo, sin desplazamiento ---------- */
-@media (min-width:861px){
+@media (min-width:700px){
   body.inicio{display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden}
   body.inicio header.top{padding:12px 0 0}
   body.inicio main{flex:1;min-height:0;display:flex}
   body.inicio .escena{flex:1;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;position:relative}
-  body.inicio .mundo{position:static;width:min(940px,calc(100svh - 118px));max-width:100%}
+  body.inicio .mundo{position:static;width:min(940px,calc(100svh - 118px),calc(100vw - 300px));max-width:100%}
   body.inicio .carteles{position:absolute;top:6px;left:24px;right:24px;padding:0;flex-direction:column;align-items:flex-start;gap:26px;pointer-events:none;width:270px}
   body.inicio .carteles>*{pointer-events:auto}
   body.inicio .cartel.taller{width:270px}
@@ -53,6 +53,14 @@ header.top{padding:22px 0 8px}
   body.inicio footer .wrap{flex-wrap:nowrap;max-width:none}
   body.inicio footer .wrap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.inicio footer .wrap span:last-child{white-space:nowrap}
+}
+@media (min-width:700px) and (max-width:1099px){
+  body.inicio .escena{flex-direction:column}
+  body.inicio .carteles{position:static;width:auto;flex-direction:row;justify-content:center;align-items:center;gap:14px;margin:2px 0 6px}
+  body.inicio .cartel.taller,body.inicio .carteles .pista{display:none}
+  body.inicio .cartel::before,body.inicio .cartel::after{display:none}
+  body.inicio .mundo{width:min(940px,calc(100svh - 190px),calc(100vw - 250px))}
+  .sala .rotulo{font-size:11.5px;max-width:118px;padding:4px 7px}
 }
 /* ---------- escena: el mundo ---------- */
 .escena{position:relative;padding:34px 0 0;overflow:hidden}
@@ -162,7 +170,7 @@ footer{background:var(--gris);color:#fff;padding:22px 0;font-size:14px}
 footer a{color:#fff}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-@media (max-width:860px){
+@media (max-width:699px){
   .orbita{aspect-ratio:auto;margin-top:18px}
   .orbita::before,.rayos{display:none}
   .sala{animation:none}
@@ -552,7 +560,7 @@ window.addEventListener("load", () => {
     mundo.pointOfView({ lat: -12, lng: -62, altitude: 1.5 });
     const c = mundo.controls();
     c.enableZoom = false; c.enablePan = false;
-    const chico = matchMedia("(max-width:860px)");
+    const chico = matchMedia("(max-width:699px)");
     const ajustar = () => { c.enableRotate = !chico.matches; caja.querySelector("canvas").style.touchAction = chico.matches ? "pan-y" : "none"; };
     ajustar(); chico.addEventListener("change", ajustar);
     c.autoRotate = !quieto; c.autoRotateSpeed = 0.55;
