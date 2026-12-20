@@ -10,6 +10,12 @@ La portada muestra solo un globo terráqueo en 3D con las salas en órbita. Cada
 - Documentos de apoyo, bibliografía (APA) y galería de imágenes
 - Un buscador: se escribe, se presiona Enter y los resultados se abren en una pestaña nueva (`?buscar=palabra`)
 
+## Juego: Huellas del capitaloceno
+
+`mision.html` es un juego de ocho misiones para grupos (idea inspirada en «Rastros de la nube»). Cada misión abre un recurso del taller y pide observar, verificar con una pregunta de opción múltiple y reflexionar. Al completarla se gana una pieza de una frase, que se arma entre todos en la Sala de comando. Incluye una guía para quien coordina. El avance se guarda solo en el dispositivo (localStorage).
+
+Las preguntas de verificación se escribieron a partir de la lectura de cada fuente: los casos de la Ley de Bosques, la cuenca Matanza-Riachuelo y el relleno del CEAMSE; el sitio del OCMAL; la muestra ¡Basta! del Museo Moderno; la nota de Agencia Tierra Viva sobre el discurso de Rita Segato; el manifiesto de mujeres indígenas de Brasil (2021) y Canciones urgentes para mi tierra.
+
 ## Enlaces
 
 - Sitio publicado: https://casa-del-capitaloceno-ciie.vercel.app

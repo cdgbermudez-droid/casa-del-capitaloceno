@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huellas del capitaloceno · Ocho misiones · CIIE · DFDP</title>
+<meta name="description" content="Juego de ocho misiones del taller Pensar el capitaloceno: casos de conflicto ambiental, mapas, arte, manifiestos y canciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--celeste:#00B1C7;--celeste-osc:#007f8f;--celeste-claro:#E5F7F9;--gris:#414042;--gris-suave:#6d6c70;--linea:#dfe3e6;--magenta:#E5177E;--magenta-osc:#c2136a;--verde:#2f8a4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:#fff;color:var(--gris);font-family:"Encode Sans",system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--celeste-osc)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 10px;border-bottom:1px solid var(--linea)}
+.marca{display:flex;gap:16px;align-items:center}
+.marca img{height:70px;width:auto;flex:none}
+.antetitulo{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste-osc)}
+h1{margin:2px 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800}
+.bajada{margin:0;color:var(--gris-suave);max-width:60ch}
+nav.secciones{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px}
+nav.secciones a{text-decoration:none;color:var(--gris);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px}
+nav.secciones a[aria-current="page"]{background:var(--celeste-claro);color:var(--celeste-osc)}
+nav.secciones a.volver{margin-left:auto;color:var(--celeste-osc)}
+.recorrido{display:flex;align-items:center;margin:8px 0 4px;padding:0 4px}
+.recorrido a{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--linea);display:grid;place-items:center;text-decoration:none;color:var(--gris-suave);font-weight:700;font-size:14px;background:#fff;position:relative;z-index:1}
+.recorrido a.hecha{background:var(--celeste);border-color:var(--celeste);color:#fff}
+.recorrido a.actual{border-color:var(--magenta);color:var(--magenta)}
+.recorrido a.hecha.actual{color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--magenta)}
+.recorrido span{flex:1;height:0;border-top:2px dashed var(--linea)}
+.recorrido span.hecha{border-top-color:var(--celeste)}
+.avance{font-size:13.5px;color:var(--gris-suave);margin:6px 0 0}
+main{padding:24px 0 56px}
+.vista[hidden]{display:none}
+.caja{border:2px solid var(--linea);border-radius:16px;padding:20px 22px;margin:0 0 18px;background:#fff}
+.caja h2{margin:0 0 10px;font-size:24px;line-height:1.2}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pasos b{display:block;margin-bottom:4px}
+.pasos p{margin:0;font-size:15.5px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tarjeta{display:flex;flex-direction:column;gap:6px;border:2px solid var(--linea);border-radius:14px;padding:16px;text-decoration:none;color:var(--gris);background:#fff;transition:border-color .15s,transform .15s}
+.tarjeta:hover{border-color:var(--celeste);transform:translateY(-2px)}
+.tarjeta .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--celeste-osc)}
+.tarjeta .tiempo{background:var(--celeste-claro);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tarjeta b{font-size:18px;line-height:1.25}
+.tarjeta small{font-size:14px;color:var(--gris-suave)}
+.tarjeta.hecha{border-color:var(--celeste);background:var(--celeste-claro)}
+.tarjeta.hecha .meta::after{content:"✓ completada";color:var(--verde)}
+.nota{font-size:14px;color:var(--gris-suave)}
+.etiqueta{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste-osc);margin-bottom:6px}
+.boton{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:11px 18px;background:var(--celeste-osc);color:#fff;text-decoration:none;cursor:pointer}
+.boton:hover{background:#006a77}
+.boton.sec{background:var(--celeste-claro);color:var(--celeste-osc)}
+.boton.mag{background:var(--magenta-osc)}
+.boton[disabled]{background:#c9cfd3;cursor:not-allowed}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--gris);border:2px solid var(--linea);border-radius:10px;padding:10px 12px;background:#f7f9fa;resize:vertical}
+textarea:focus{border-color:var(--celeste);outline:none;background:#fff}
+details{margin:6px 0 10px}
+summary{cursor:pointer;color:var(--celeste-osc);font-weight:600}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+.opcion{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--linea);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.opcion input{margin-top:4px;accent-color:var(--celeste-osc)}
+.opcion.bien{border-color:var(--verde);background:#eef7f0}
+.opcion.mal{border-color:var(--magenta);background:#fdeef5}
+.respuesta{font-size:15px;margin:6px 0 0;min-height:1.2em}
+.respuesta.bien{color:var(--verde);font-weight:600}
+.respuesta.mal{color:var(--magenta-osc);font-weight:600}
+.cierre{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.falta{margin:0;font-size:14.5px;color:var(--gris-suave)}
+.pieza{border:2px dashed var(--magenta);background:#fff6fa;border-radius:12px;padding:14px 16px;margin-top:14px}
+.pieza b{color:var(--magenta-osc)}
+.navmision{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.navmision a{font-weight:700;text-decoration:none}
+.piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.piezas div{border:2px dashed var(--linea);border-radius:12px;padding:10px 12px;min-height:86px}
+.piezas div small{display:block;font-size:12px;font-weight:700;color:var(--gris-suave);text-transform:uppercase;letter-spacing:.04em}
+.piezas div.ganada{border-style:solid;border-color:var(--celeste);background:var(--celeste-claro)}
+.frase{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.35;color:var(--gris);border-left:6px solid var(--magenta);padding:6px 0 6px 18px;margin:16px 0 0}
+.guia h3{margin:20px 0 6px;font-size:19px}
+.guia ul,.guia ol{padding-left:1.3em}
+.guia li{margin:4px 0}
+.tabla{width:100%;border-collapse:collapse;font-size:15px}
+.tabla th,.tabla td{text-align:left;border-bottom:1px solid var(--linea);padding:8px 6px;vertical-align:top}
+.tabla th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--celeste-osc)}
+footer{background:var(--gris);color:#fff;padding:18px 0;font-size:13.5px}
+footer a{color:#fff}
+@media (max-width:600px){.marca img{height:54px}.recorrido a{width:28px;height:28px;font-size:12.5px}.caja{padding:16px}nav.secciones a.volver{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marca">
+      <img src="https://lh3.googleusercontent.com/d/1w6OjnIk7R664k26u0vPBUYb8TFL2i_1f" alt="Dirección General de Cultura y Educación. Gobierno de la Provincia de Buenos Aires" width="28" height="70" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1w6OjnIk7R664k26u0vPBUYb8TFL2i_1f&sz=w400'">
+      <div>
+        <div class="antetitulo">Taller · Pensar el capitaloceno</div>
+        <h1>Huellas del capitaloceno</h1>
+        <p class="bajada">Ocho misiones para seguir las huellas de los conflictos ambientales, y de quienes los enfrentan, desde el monte y el río hasta el museo y la escuela.</p>
+      </div>
+    </div>
+    <nav class="secciones" aria-label="Secciones">
+      <a href="#" data-v="inicio">Misiones</a>
+      <a href="#sala" data-v="sala">Sala de comando</a>
+      <a href="#guia" data-v="guia">Guía para quien coordina</a>
+      <a class="volver" href="./">← Ir al mundo</a>
+    </nav>
+    <div class="recorrido" id="recorrido" aria-label="Recorrido de las misiones"></div>
+    <p class="avance" id="avance" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- INICIO -->
+  <section class="vista" id="v-inicio">
+    <div class="caja">
+      <h2>Cómo se juega</h2>
+      <div class="pasos">
+        <div><b>1. Elegí una misión</b><p>La que te asigne quien coordina, o cualquiera si jugás sola o solo.</p></div>
+        <div><b>2. Abrí, observá y respondé</b><p>Cada misión tiene un recurso del taller, una observación, una pregunta para verificar y una reflexión.</p></div>
+        <div><b>3. Ganá la pieza</b><p>Cada misión guarda un trozo de una frase. En la Sala de comando se juntan las piezas de todos los grupos.</p></div>
+      </div>
+    </div>
+    <h2 style="font-size:24px;margin:26px 0 12px">Las ocho misiones</h2>
+    <div class="grilla" id="grilla"></div>
+    <p class="nota" style="margin-top:18px">Tu avance y tus respuestas se guardan solo en este dispositivo. No se envían a ningún lado.</p>
+  </section>
+
+  <!-- MISIÓN -->
+  <section class="vista" id="v-mision" hidden>
+    <p style="margin:0 0 12px"><a href="#" style="font-weight:700;text-decoration:none">← Todas las misiones</a></p>
+    <div id="mision"></div>
+  </section>
+
+  <!-- SALA -->
+  <section class="vista" id="v-sala" hidden>
+    <div class="caja">
+      <h2>Sala de comando</h2>
+      <p>Cada misión guarda una pieza de una frase. Si juegan en grupos, cada grupo trae la suya: ordénenlas entre todos y armen la frase completa.</p>
+      <p class="nota" id="contador-piezas"></p>
+      <div class="piezas" id="piezas"></div>
+      <button class="boton mag" type="button" id="ver-frase">Mostrar la frase completa</button>
+      <p class="nota">Mostrala cuando todos los grupos hayan puesto su pieza.</p>
+      <p class="frase" id="frase" hidden></p>
+    </div>
+    <div class="caja">
+      <h3 style="margin:0 0 6px;font-size:19px">Empezar de nuevo en este dispositivo</h3>
+      <p class="nota" style="margin-top:0">Borra las respuestas y las piezas guardadas aquí.</p>
+      <button class="boton sec" type="button" id="borrar">Borrar avance</button>
+    </div>
+  </section>
+
+  <!-- GUÍA -->
+  <section class="vista guia" id="v-guia" hidden>
+    <div class="caja">
+      <h2>Guía para quien coordina</h2>
+      <p>«Huellas del capitaloceno» reúne ocho recursos del taller <em>Pensar el capitaloceno desde las manifestaciones culturales</em> (Culturas y Mundo Contemporáneo · CIIE · DFDP) en formato de misiones. Sirve para trabajar en pequeños grupos y cerrar con una puesta en común.</p>
+      <h3>Antes de empezar</h3>
+      <ul>
+        <li>Cada grupo necesita un dispositivo con conexión a internet (celular, tablet o computadora).</li>
+        <li>Compartan el enlace de esta página o un código QR que lleve a ella.</li>
+        <li>Las respuestas se guardan solo en cada dispositivo: no hace falta registrarse ni crear cuentas.</li>
+      </ul>
+      <h3>Una forma posible de organizarlo</h3>
+      <ol>
+        <li>Armen hasta ocho grupos y asignen una misión a cada uno, o dejen que cada grupo elija.</li>
+        <li>Cada grupo abre el recurso, conversa y completa los tres pasos: observá, verificá y pensá.</li>
+        <li>Al completar la misión, el grupo gana una pieza y un dato para compartir.</li>
+        <li>En la Sala de comando, cada grupo lee su pieza en voz alta y, entre todos, ordenan la frase. Después, quien coordina la muestra completa.</li>
+        <li>Para cerrar, conversen sobre las reflexiones del paso «Pensá».</li>
+      </ol>
+      <p class="nota">Los tiempos de cada misión son aproximados. Ajústenlos según el grupo y el tiempo disponible.</p>
+      <h3>Las misiones y sus fuentes</h3>
+      <table class="tabla" id="tabla-fuentes"><thead><tr><th>Misión</th><th>Recurso</th><th>Eje del taller</th></tr></thead><tbody></tbody></table>
+      <h3>Preguntas de verificación</h3>
+      <p>Las respuestas correctas surgen de cada recurso. El juego marca si la opción elegida es correcta y no deja completar la misión hasta acertarla.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Huellas del capitaloceno · Taller «Pensar el capitaloceno desde las manifestaciones culturales» · Culturas y Mundo Contemporáneo · CIIE · Dirección de Formación Docente Permanente · DGCyE, Provincia de Buenos Aires · <a href="./">El mundo del capitaloceno</a> · Idea inspirada en <a href="https://profemonycabral.github.io/juegoseai/mision.html">Rastros de la nube</a></div>
+</footer>
+
+<script>
+const M = [
+  {
+    t:"El monte en disputa", tipo:"Caso", min:12, eje:"Encuentro 1 · Biodiversidad",
+    rec:"La Ley de Bosques", url:"https://docs.google.com/document/d/1W10Own2wWr2L7AT-laC2TlLZvle0NBOxT6a3WCouRns/edit",
+    intro:"Desde fines del siglo XX, el avance de la frontera agropecuaria en el norte argentino puso en juego los bosques nativos y a las comunidades que los habitan. Tu misión: reconstruir cómo se llegó a una ley para protegerlos.",
+    obs:"Leé el caso. ¿Qué actores aparecen a favor y en contra de la ley? Anotá al menos uno de cada lado y un argumento de cada uno.",
+    pista:"Buscá a las provincias con más superficie de bosque, a las organizaciones de la «coalición verde» y a las poblaciones afectadas.",
+    preg:"Según el caso, ¿qué campaña reunió firmas para presionar a los legisladores por la sanción de la ley?",
+    ops:["«Emergencia forestal ya»","«Un millón de votos por la Ley de Bosques»","«Ni un árbol menos»","«Salvemos el Chaco»"], ok:1,
+    fb:"La campaña «Un millón de votos por la Ley de Bosques» entregó más de 1.413.000 firmas a fines de octubre de 2007. La Ley 26.331 se sancionó el 28 de noviembre de 2007.",
+    pen:"El caso dice que la ley se acusó de haber sido diseñada «en el puerto». ¿Qué tensiones entre escalas (nación, provincias, comunidades) aparecen? ¿Quién decide sobre un bien común como el monte?",
+    pieza:"Los bosques, el agua y el aire"
+  },
+  {
+    t:"El río que llegó a la Corte", tipo:"Caso", min:12, eje:"Encuentro 1 · Agua",
+    rec:"Cuenca Matanza-Riachuelo", url:"https://docs.google.com/document/d/1JNJb-ypbGCh0vlzuRMoFGGXidBnglj3B7O3x4cS0-Fk/edit",
+    intro:"La cuenca Matanza-Riachuelo es uno de los conflictos ambientales más emblemáticos del país. Tu misión: descubrir cómo un reclamo vecinal llegó a la máxima instancia judicial.",
+    obs:"Leé el caso. ¿Quiénes venían reclamando por el saneamiento antes de que el tema llegara al centro de la agenda? Anotá los actores que encuentres.",
+    pista:"Fijate en las organizaciones territoriales, las ONG y la Defensoría del Pueblo de la Nación.",
+    preg:"¿Quién intimó en 2006 al Estado nacional, a la provincia y a la Ciudad de Buenos Aires a presentar un plan integrado de saneamiento de la cuenca?",
+    ops:["La Legislatura porteña","El Ministerio de Ambiente de la Nación","La Corte Suprema de Justicia de la Nación","Un municipio del conurbano"], ok:2,
+    fb:"Fue la Corte Suprema de Justicia de la Nación, en la causa «Beatriz Mendoza contra el Estado Nacional y otros». La sentencia definitiva llegó el 8 de julio de 2008.",
+    pen:"La sentencia habilitó la participación ciudadana en el control de su cumplimiento. ¿Qué lugar tienen la escuela y la comunidad en el cuidado de un río?",
+    pieza:"no son recursos sin dueño:"
+  },
+  {
+    t:"La montaña de basura", tipo:"Caso", min:12, eje:"Encuentro 1 · Residuos",
+    rec:"Relleno del CEAMSE de Villa Domínico", url:"https://docs.google.com/document/d/10jtC7NY_SwxNzyiN1uHU7ferusb1069hSJnO0o9QB00/edit",
+    intro:"Durante casi 25 años, un relleno sanitario en Avellaneda y Quilmes recibió los residuos de la Capital y parte del conurbano. Tu misión: conocer cómo se logró su cierre.",
+    obs:"Leé el caso. ¿Con qué tres elementos del sistema ecológico está en contacto un relleno sanitario? ¿Cuáles resultaron contaminados?",
+    pista:"El caso habla de la tierra, el agua de las napas y el aire.",
+    preg:"Según el caso, ¿qué grupo de madres impulsó la lucha que llevó al cierre del relleno en 2004?",
+    ops:["Las Madres de las Torres","Las Madres de Ituzaingó","Las Madres de Plaza de Mayo","Las Madres del Riachuelo"], ok:0,
+    fb:"Fueron «Las Madres de las Torres», que se organizaron a partir de la enfermedad y la muerte de sus hijos. El relleno cerró el 2 de febrero de 2004.",
+    pen:"El caso señala que el negocio estaba en la basura y también en los terrenos ganados al río. ¿Qué otros conflictos conocen donde el ambiente se vuelve negocio?",
+    pieza:"son bienes comunes en disputa."
+  },
+  {
+    t:"Mapa de conflictos", tipo:"Mapa interactivo", min:12, eje:"Encuentro 2 · Extractivismos",
+    rec:"Observatorio de Conflictos Mineros de América Latina (OCMAL)", url:"https://www.ocmal.org/",
+    intro:"El OCMAL registra conflictos y proyectos mineros de la región en un mapa georreferenciado. Tu misión: ubicar un conflicto cercano y conocer a quienes lo enfrentan.",
+    obs:"Entrá al sitio y abrí el mapa de conflictos. Buscá un conflicto de la Argentina o de un país vecino. Anotá su nombre, dónde ocurre y qué mineral está en juego.",
+    pista:"El mapa también está en mapa.conflictosmineros.net. Podés filtrar por país.",
+    preg:"Según el sitio, ¿cuál es el principal objetivo del Observatorio?",
+    ops:["Promover inversiones mineras en la región","La defensa de comunidades y poblaciones afectadas por los impactos de la minería","Certificar empresas mineras sustentables","Vender estudios de impacto ambiental"], ok:1,
+    fb:"El OCMAL tiene como principal objetivo la defensa de comunidades y poblaciones afectadas por la minería. Su mapa registra más de 250 conflictos.",
+    pen:"¿Qué se ve en el mapa cuando se miran juntos todos los conflictos? ¿Qué relación encuentran con la idea de extractivismo y con la de capitaloceno?",
+    pieza:"Cada mapa de conflictos"
+  },
+  {
+    t:"El arte dice ¡basta!", tipo:"Muestra", min:10, eje:"Encuentro 3 · Arte y futuros",
+    rec:"¡Basta! El arte frente a la crisis ambiental (Museo Moderno)", url:"https://museomoderno.org/basta/",
+    intro:"El Museo Moderno de Buenos Aires reunió obras de artistas que piensan la crisis ambiental. Tu misión: recorrer la muestra y elegir una obra para presentar al grupo.",
+    obs:"Recorré la página de la muestra. Elegí una obra o un video y anotá: artista, qué se ve o se escucha y qué problema ambiental aborda.",
+    pista:"Hay videos, obras sonoras y una pintura de gran tamaño en la fachada del museo.",
+    preg:"¿Qué obra de Nicolás García Uriburu ocupó la fachada del museo?",
+    ops:["«Coloración del Riachuelo»","«Basta de contaminar»","«Utopía del Sur»","«Verde que te quiero verde»"], ok:1,
+    fb:"Fue «Basta de contaminar» (1999), una tela de 5 x 15 metros realizada para la coloración del Riachuelo junto con Greenpeace.",
+    pen:"La muestra plantea que el arte puede restaurar relaciones de respeto y empatía con el entorno. ¿Qué puede hacer el arte que no hace un informe técnico?",
+    pieza:"y cada obra que grita ¡basta!"
+  },
+  {
+    t:"No somos una cantera", tipo:"Discurso", min:15, eje:"Encuentro 3 · Formas de nombrar",
+    rec:"Rita Segato: «El ojo codicioso de las corporaciones…» (Agencia Tierra Viva)", url:"https://agenciatierraviva.com.ar/rita-segato-el-ojo-codicioso-de-las-corporaciones-nos-dice-que-no-somos-mas-que-una-cantera/",
+    intro:"En 2022, Rita Segato recibió el Honoris Causa de la Universidad Nacional de Catamarca y dio un discurso sobre el territorio, el arraigo y la megaminería. Tu misión: encontrar los valores que propone.",
+    obs:"Leé la nota (y, si tienen tiempo, escuchen el fragmento del discurso que trabajamos en el taller). Anotá una frase que les haya llamado la atención y por qué.",
+    pista:"Prestá atención a la imagen de la «cantera» y a lo que dice sobre el arraigo y el lugar.",
+    preg:"¿Qué valores propone Segato frente a «desarrollo, crecimiento, acumulación, mercado, consumo»?",
+    ops:["Producción, eficiencia, innovación y progreso","Vincularidad, comunalidad, amistad y fiesta","Orden, trabajo, ahorro y disciplina","Competencia, mérito, éxito y libertad"], ok:1,
+    fb:"Segato propone «vincularidad, comunalidad, amistad y fiesta», frente a los valores que, según ella, impone el norte geopolítico.",
+    pen:"¿Qué cambia en la escuela si en lugar de «recursos» hablamos de «bienes comunes» y de vínculos? Piensen un ejemplo de su práctica.",
+    pieza:"nos recuerdan que no somos una cantera."
+  },
+  {
+    t:"Somos la Tierra", tipo:"Manifiesto", min:12, eje:"Encuentro 3 · Diálogo de saberes",
+    rec:"Las originarias de la tierra (2021)", url:"https://anmiga.org/es/manifesto-3/",
+    intro:"Los manifiestos de movimientos y colectivos expresan formas de organización, de relación con el territorio y de futuro. Tu misión: leer uno escrito por mujeres indígenas.",
+    obs:"Leé el manifiesto. Anotá dos reclamos concretos que plantea y una frase que resuma su relación con la tierra.",
+    pista:"Hay reclamos sobre la demarcación de territorios, la minería y las licencias ambientales.",
+    preg:"¿Quiénes escriben este manifiesto?",
+    ops:["Mujeres indígenas de Brasil","Una ONG ambientalista europea","Campesinas de la región pampeana","Científicas de una universidad"], ok:0,
+    fb:"Es el «Manifiesto de las Primeras Mujeres de Brasil», de mujeres indígenas, fechado el 6 de marzo de 2021.",
+    pen:"El manifiesto dice que las mujeres indígenas también son la Tierra. ¿Qué saberes reconoce este texto que la escuela suele dejar afuera?",
+    pieza:"Desde los territorios y la escuela"
+  },
+  {
+    t:"Canciones urgentes", tipo:"Proyecto musical", min:10, eje:"Encuentro 3 · Ideas de futuro",
+    rec:"Canciones urgentes para mi tierra", url:"https://cancionesurgentesparamitierra.com/",
+    intro:"Hay escuelas que convierten la preocupación ambiental en canciones. Tu misión: conocer un proyecto artístico, educativo y ambiental nacido en las aulas.",
+    obs:"Explorá el sitio y escuchá al menos una canción. Anotá de qué trata y qué te dejó pensando.",
+    pista:"El sitio presenta varios discos, un documental y talleres.",
+    preg:"Según el sitio, ¿dónde surge el proyecto?",
+    ops:["En conservatorios de música de la Ciudad de Buenos Aires","En escuelas rurales de Córdoba y Santa Fe","En universidades de la Patagonia","En un festival internacional de música"], ok:1,
+    fb:"Surge en escuelas rurales de Córdoba y Santa Fe, donde se crean canciones junto con estudiantes. Busca contribuir, desde el arte, a una nueva conciencia ambiental.",
+    pen:"Si tu escuela escribiera una canción urgente para su territorio, ¿de qué hablaría? Escriban una primera línea o un título.",
+    pieza:"se cantan otros futuros posibles."
+  }
+];
+
+const CLAVE = "huellas-capitaloceno-v1";
+let est = {};
+try { est = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e) { est = {}; }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(est)); } catch(e) {} };
+const datos = i => (est[i] = est[i] || {obs:"", resp:null, pen:"", hecha:false});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hechas = () => M.filter((_,i) => est[i] && est[i].hecha).length;
+
+function recorrido(actual){
+  const r = document.getElementById("recorrido");
+  r.innerHTML = M.map((m,i) => {
+    const h = est[i] && est[i].hecha;
+    const linea = i < M.length-1 ? `<span class="${h ? "hecha":""}"></span>` : "";
+    return `<a href="#mision-${i+1}" class="${h?"hecha":""} ${actual===i?"actual":""}" aria-label="Misión ${i+1}: ${esc(m.t)}${h?" (completada)":""}">${i+1}</a>${linea}`;
+  }).join("");
+  document.getElementById("avance").textContent = `${hechas()} de ${M.length} misiones completadas en este dispositivo`;
+}
+
+function inicio(){
+  document.getElementById("grilla").innerHTML = M.map((m,i) => `
+    <a class="tarjeta ${est[i]&&est[i].hecha?"hecha":""}" href="#mision-${i+1}">
+      <span class="meta"><span>Misión ${i+1} · ${esc(m.tipo)}</span><span class="tiempo">~${m.min} min</span></span>
+      <b>${esc(m.t)}</b><small>${esc(m.rec)}</small>
+    </a>`).join("");
+}
+
+function mision(i){
+  const m = M[i], d = datos(i);
+  const el = document.getElementById("mision");
+  el.innerHTML = `
+    <div class="caja">
+      <div class="etiqueta">Misión ${i+1} de ${M.length} · ${esc(m.tipo)} · ~${m.min} min · ${esc(m.eje)}</div>
+      <h2>${esc(m.t)}</h2>
+      <p>${esc(m.intro)}</p>
+      <a class="boton" href="${m.url}" target="_blank" rel="noopener">Abrir: ${esc(m.rec)} ↗</a>
+      <p class="nota">Se abre en otra pestaña. Cuando termines de mirar, volvé acá para responder.</p>
+    </div>
+    <div class="caja">
+      <div class="etiqueta">1 · Observá</div>
+      <p style="margin-top:0">${esc(m.obs)}</p>
+      <details><summary>Pista</summary><p class="nota">${esc(m.pista)}</p></details>
+      <label class="nota" for="obs">Tu observación</label>
+      <textarea id="obs" placeholder="Escribí lo que observaron…">${esc(d.obs)}</textarea>
+    </div>
+    <div class="caja">
+      <div class="etiqueta">2 · Verificá</div>
+      <fieldset>
+        <legend>${esc(m.preg)}</legend>
+        ${m.ops.map((o,k) => `<label class="opcion" data-k="${k}"><input type="radio" name="op" value="${k}" ${d.resp===k?"checked":""}><span>${esc(o)}</span></label>`).join("")}
+      </fieldset>
+      <p class="respuesta" id="respuesta" aria-live="polite"></p>
+    </div>
+    <div class="caja">
+      <div class="etiqueta">3 · Pensá</div>
+      <p style="margin-top:0">${esc(m.pen)}</p>
+      <label class="nota" for="pen">Tu reflexión</label>
+      <textarea id="pen" placeholder="Escribí lo que conversaron…">${esc(d.pen)}</textarea>
+    </div>
+    <div class="caja">
+      <div class="cierre">
+        <button class="boton mag" type="button" id="completar">Completar misión</button>
+        <p class="falta" id="falta"></p>
+      </div>
+      <div class="pieza" id="pieza" hidden>
+        <div class="etiqueta" style="color:var(--magenta-osc)">Ganaste la pieza ${i+1}</div>
+        <b>«${esc(m.pieza)}»</b>
+        <p class="nota" style="margin-bottom:0">Dato clave para compartir: ${esc(m.fb)}</p>
+      </div>
+    </div>
+    <div class="navmision">
+      ${i>0 ? `<a href="#mision-${i}">← Misión ${i}</a>` : "<span></span>"}
+      ${i<M.length-1 ? `<a href="#mision-${i+2}">Misión ${i+2} →</a>` : `<a href="#sala">Ir a la Sala de comando →</a>`}
+    </div>`;
+
+  const obs = el.querySelector("#obs"), pen = el.querySelector("#pen");
+  const btn = el.querySelector("#completar"), falta = el.querySelector("#falta");
+  const pieza = el.querySelector("#pieza"), resp = el.querySelector("#respuesta");
+
+  function marcar(){
+    el.querySelectorAll(".opcion").forEach(o => o.classList.remove("bien","mal"));
+    resp.className = "respuesta"; resp.textContent = "";
+    if (d.resp === null) return;
+    const o = el.querySelector(`.opcion[data-k="${d.resp}"]`);
+    if (d.resp === m.ok) { o.classList.add("bien"); resp.classList.add("bien"); resp.textContent = "¡Correcto! " + m.fb; }
+    else { o.classList.add("mal"); resp.classList.add("mal"); resp.textContent = "No es esa. Volvé al recurso y probá de nuevo."; }
+  }
+  function revisar(){
+    const f = [];
+    if (!d.obs.trim()) f.push("la observación");
+    if (d.resp !== m.ok) f.push("la respuesta correcta");
+    if (!d.pen.trim()) f.push("la reflexión");
+    btn.disabled = f.length > 0 && !d.hecha;
+    falta.textContent = d.hecha ? "Misión completada." : (f.length ? "Para completar la misión falta: " + f.join(", ") + "." : "¡Listo para completar!");
+    pieza.hidden = !d.hecha;
+    btn.hidden = d.hecha;
+  }
+  obs.addEventListener("input", () => { d.obs = obs.value; guardar(); revisar(); });
+  pen.addEventListener("input", () => { d.pen = pen.value; guardar(); revisar(); });
+  el.querySelectorAll('input[name="op"]').forEach(r => r.addEventListener("change", () => { d.resp = Number(r.value); guardar(); marcar(); revisar(); }));
+  btn.addEventListener("click", () => { d.hecha = true; guardar(); revisar(); recorrido(i); pieza.scrollIntoView({block:"nearest"}); });
+  marcar(); revisar(); recorrido(i);
+}
+
+function sala(){
+  document.getElementById("contador-piezas").textContent = `Piezas de este dispositivo: ${hechas()} de ${M.length}`;
+  document.getElementById("piezas").innerHTML = M.map((m,i) => {
+    const g = est[i] && est[i].hecha;
+    return `<div class="${g?"ganada":""}"><small>Pieza ${i+1} · ${esc(m.t)}</small>${g ? "«"+esc(m.pieza)+"»" : '<span class="nota">sin ganar</span>'}</div>`;
+  }).join("");
+  document.getElementById("frase").hidden = true;
+}
+document.getElementById("ver-frase").addEventListener("click", () => {
+  const f = document.getElementById("frase");
+  f.textContent = M.map(m => m.pieza).join(" ");
+  f.hidden = false;
+});
+document.getElementById("borrar").addEventListener("click", () => {
+  if (!confirm("¿Borrar las respuestas y las piezas guardadas en este dispositivo?")) return;
+  est = {}; guardar(); sala(); recorrido(-1);
+});
+
+document.querySelector("#tabla-fuentes tbody").innerHTML = M.map((m,i) =>
+  `<tr><td>${i+1}. ${esc(m.t)}</td><td><a href="${m.url}" target="_blank" rel="noopener">${esc(m.rec)}</a></td><td>${esc(m.eje)}</td></tr>`).join("");
+
+function ruta(){
+  const h = location.hash.slice(1);
+  let v = "inicio", i = -1;
+  const mm = h.match(/^mision-(\d+)$/);
+  if (mm && +mm[1] >= 1 && +mm[1] <= M.length) { v = "mision"; i = +mm[1]-1; }
+  else if (h === "sala") v = "sala";
+  else if (h === "guia") v = "guia";
+  ["inicio","mision","sala","guia"].forEach(x => document.getElementById("v-"+x).hidden = x !== v);
+  document.querySelectorAll("nav.secciones a[data-v]").forEach(a => { if (a.dataset.v === (v==="mision"?"inicio":v)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if (v === "inicio") { inicio(); recorrido(-1); }
+  if (v === "mision") mision(i);
+  if (v === "sala") { sala(); recorrido(-1); }
+  if (v === "guia") recorrido(-1);
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", ruta);
+ruta();
+</script>
+</body>
+</html>
