@@ -2,13 +2,13 @@
 
 Sitio de recursos del taller **«Pensar el capitaloceno desde las manifestaciones culturales»**, del área Culturas y Mundo Contemporáneo (CIIE · Dirección de Formación Docente Permanente · DGCyE, Provincia de Buenos Aires).
 
-Un globo terráqueo centrado en América Latina, con salas en órbita; cada sala reúne un tipo de recurso:
+La portada muestra solo un globo terráqueo en 3D con las salas en órbita. Cada sala se abre en una pestaña nueva (`?sala=e1`, `?sala=biblio`, etc.) y reúne un tipo de recurso:
 
 - La propuesta, los tres encuentros y el trabajo final
 - Casos de conflicto ambiental, ambientalismo popular, mapas y observatorios
 - Canciones y música, arte y fotografía, literatura y manifiestos, lecturas y conceptos
 - Documentos de apoyo, bibliografía (APA) y galería de imágenes
-- Un buscador que recorre todos los recursos
+- Un buscador: se escribe, se presiona Enter y los resultados se abren en una pestaña nueva (`?buscar=palabra`)
 
 ## Enlaces
 
