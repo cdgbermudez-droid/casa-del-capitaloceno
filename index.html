@@ -95,12 +95,14 @@ a.cartel .flecha{color:var(--magenta);font-weight:800}
 .globo.listo .globo2d{display:none}
 .globo.listo{filter:none}
 .pista{align-self:center;font-size:14px;font-weight:600;color:var(--celeste-osc);white-space:nowrap}
-.sala{position:absolute;left:var(--x);top:var(--y);width:8.4%;transform:translate(-50%,-50%);animation:sale .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);display:block;text-decoration:none;color:var(--gris);transition:transform .18s ease}
+.sala{position:absolute;left:var(--x);top:var(--y);width:7.8%;transform:translate(-50%,-50%);animation:sale .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);display:block;text-decoration:none;color:var(--gris);transition:transform .18s ease}
 .sala:hover{transform:translate(-50%,-50%) scale(1.07)}
 .sala .rotulo{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%)}
 .sala.arriba .rotulo{top:auto;bottom:calc(100% + 6px)}
 .sala.der .rotulo{left:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:left}
 .sala.izq .rotulo{left:auto;right:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:right}
+.sala.sup .rotulo{transform:translateY(-85%)}
+.sala.inf .rotulo{transform:translateY(-15%)}
 
 @keyframes sale{from{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.25)}}
 .sala .vista{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--celeste-claro);border:4px solid var(--gris);display:block}
@@ -444,16 +446,57 @@ nav.innerHTML = SALAS.map((s,i)=>{
     : s.foto!==undefined ? `<img src="${IMG(FOTOS[s.foto].id)}" alt="" loading="lazy">`
     : icono(s.ic);
   const ang = (i/SALAS.length)*2*Math.PI - Math.PI/2;
-  const x = 50+34*Math.cos(ang), y = 50+34*Math.sin(ang);
+  const x = 50+35*Math.cos(ang), y = 50+35*Math.sin(ang);
   const pos = `--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--d:${(0.15+i*0.05).toFixed(2)}s`;
   const cs=Math.cos(ang), sn=Math.sin(ang);
-  const arriba = Math.abs(sn) > 0.95 ? (sn<0 ? " arriba" : "") : (cs>0 ? " der" : " izq");
+  let arriba = Math.abs(cs) < 0.17 ? (sn<0 ? " arriba" : "") : (cs>0 ? " der" : " izq");
+  if (arriba.length > 7 || arriba === " der" || arriba === " izq") { if (Math.abs(sn) > 0.6 && (arriba===" der"||arriba===" izq")) arriba += sn < 0 ? " sup" : " inf"; }
   return `<a class="sala ${s.c}${s.puerta?" puerta":""}${arriba}" href="?sala=${s.id}" target="_blank" rel="noopener" data-id="${s.id}" style="${pos}" title="Se abre en una pestaña nueva"><span class="vista">${vista}<em class="num">${cuenta(s)}</em></span><span class="rotulo">${s.t}</span></a>`;
 }).join("");
 document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
   const ang=(i/SALAS.length)*2*Math.PI-Math.PI/2, c=Math.cos(ang), n=Math.sin(ang);
-  return `<line x1="${(50+10*c).toFixed(2)}" y1="${(50+10*n).toFixed(2)}" x2="${(50+29.4*c).toFixed(2)}" y2="${(50+29.4*n).toFixed(2)}" vector-effect="non-scaling-stroke" style="--d:${(0.1+i*0.05).toFixed(2)}s"/>`;
+  return `<line x1="${(50+10*c).toFixed(2)}" y1="${(50+10*n).toFixed(2)}" x2="${(50+30.6*c).toFixed(2)}" y2="${(50+30.6*n).toFixed(2)}" vector-effect="non-scaling-stroke" style="--d:${(0.1+i*0.05).toFixed(2)}s"/>`;
 }).join("");
+
+/* Las salas giran permanentemente alrededor del globo */
+(function(){
+  const salasEl = [...nav.querySelectorAll(".sala")];
+  const lineas = [...document.querySelectorAll("#rayos line")];
+  const N = SALAS.length, VUELTA = 150; // segundos por vuelta completa
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const chico = matchMedia("(max-width:699px)");
+  let giro = 0, previo = null, pausa = 0;
+  salasEl.forEach(el => {
+    el.dataset.lado = ["arriba","der","izq","sup","inf"].filter(c => el.classList.contains(c)).join(" ");
+    el.addEventListener("pointerenter", () => pausa++);
+    el.addEventListener("pointerleave", () => pausa = Math.max(0, pausa - 1));
+    el.addEventListener("focus", () => pausa++);
+    el.addEventListener("blur", () => pausa = Math.max(0, pausa - 1));
+  });
+  function cuadro(ts){
+    requestAnimationFrame(cuadro);
+    if (previo === null) { previo = ts; return; }
+    const dt = Math.min(0.1, (ts - previo) / 1000); previo = ts;
+    if (pausa || quieto.matches || chico.matches || document.hidden || !document.body.classList.contains("inicio")) return;
+    giro += dt * 2 * Math.PI / VUELTA;
+    salasEl.forEach((el, i) => {
+      const ang = (i / N) * 2 * Math.PI - Math.PI / 2 + giro, c = Math.cos(ang), n = Math.sin(ang);
+      el.style.setProperty("--x", (50 + 35 * c).toFixed(3) + "%");
+      el.style.setProperty("--y", (50 + 35 * n).toFixed(3) + "%");
+      let lado = Math.abs(c) < 0.17 ? (n < 0 ? "arriba" : "") : (c > 0 ? "der" : "izq");
+      if ((lado === "der" || lado === "izq") && Math.abs(n) > 0.6) lado += n < 0 ? " sup" : " inf";
+      if (el.dataset.lado !== lado) {
+        el.classList.remove("arriba","der","izq","sup","inf");
+        if (lado) el.classList.add(...lado.split(" "));
+        el.dataset.lado = lado;
+      }
+      const l = lineas[i];
+      l.setAttribute("x1", (50 + 10 * c).toFixed(3)); l.setAttribute("y1", (50 + 10 * n).toFixed(3));
+      l.setAttribute("x2", (50 + 30.6 * c).toFixed(3)); l.setAttribute("y2", (50 + 30.6 * n).toFixed(3));
+    });
+  }
+  setTimeout(() => requestAnimationFrame(cuadro), 1900);
+})();
 
 const panel = document.getElementById("panel");
 const q = document.getElementById("q");
