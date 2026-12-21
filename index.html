@@ -462,22 +462,31 @@ document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
 (function(){
   const salasEl = [...nav.querySelectorAll(".sala")];
   const lineas = [...document.querySelectorAll("#rayos line")];
-  const N = SALAS.length, VUELTA = 150; // segundos por vuelta completa
+  const N = SALAS.length, VUELTA = 60; // segundos por vuelta completa
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const chico = matchMedia("(max-width:699px)");
-  let giro = 0, previo = null, pausa = 0;
+  let giro = 0, previo = null, mx = null, my = null;
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+  document.documentElement.addEventListener("pointerleave", () => { mx = null; });
+  addEventListener("blur", () => { mx = null; });
+  function enPausa(){
+    // Se detiene solo mientras el puntero está realmente encima de una sala,
+    // o cuando una sala tiene el foco por teclado.
+    const a = document.activeElement;
+    if (a && a.classList && a.classList.contains("sala") && a.matches(":focus-visible")) return true;
+    if (mx === null) return false;
+    const el = document.elementFromPoint(mx, my);
+    return !!(el && el.closest && el.closest(".sala"));
+  }
   salasEl.forEach(el => {
     el.dataset.lado = ["arriba","der","izq","sup","inf"].filter(c => el.classList.contains(c)).join(" ");
-    el.addEventListener("pointerenter", () => pausa++);
-    el.addEventListener("pointerleave", () => pausa = Math.max(0, pausa - 1));
-    el.addEventListener("focus", () => pausa++);
-    el.addEventListener("blur", () => pausa = Math.max(0, pausa - 1));
   });
   function cuadro(ts){
     requestAnimationFrame(cuadro);
     if (previo === null) { previo = ts; return; }
     const dt = Math.min(0.1, (ts - previo) / 1000); previo = ts;
-    if (pausa || quieto.matches || chico.matches || document.hidden || !document.body.classList.contains("inicio")) return;
+    if (chico.matches || document.hidden || !document.body.classList.contains("inicio")) return;
+    if (enPausa()) return;
     giro += dt * 2 * Math.PI / VUELTA;
     salasEl.forEach((el, i) => {
       const ang = (i / N) * 2 * Math.PI - Math.PI / 2 + giro, c = Math.cos(ang), n = Math.sin(ang);
